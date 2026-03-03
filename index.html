@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAK TOUR GUIDE — Discover Pakistan. The Right Way.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announcement-bar" id="annBar">
+    <span><i class="fas fa-star"></i> SUMMER 2025 DEALS &mdash; Up to 30% OFF on Northern Pakistan Tours!</span>
+    <span class="sep">|</span>
+    <span><i class="fas fa-phone"></i> Helpline: 0800-PAKISTAN</span>
+    <span class="sep">|</span>
+    <span><i class="fas fa-clock"></i> <span id="countdown-timer">Loading...</span></span>
+    <button class="ann-close" onclick="document.getElementById('annBar').style.display='none'"><i class="fas fa-times"></i></button>
+  </div>
+
+  <!-- STICKY NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="#hero" class="logo">
+      <span class="logo-icon"><i class="fas fa-compass"></i></span>
+      <span class="logo-text">PAK <span>TOUR</span> GUIDE</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#routes">Routes</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#safety">Safety</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-search-icon" onclick="toggleSearch()"><i class="fas fa-search"></i></button>
+      <button class="btn-cart" onclick="toggleCart()">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="#packages" class="btn-primary nav-cta">Book Tour</a>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search destinations, tours, cities..." oninput="liveSearch(this.value)" />
+      <button onclick="toggleSearch()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- HERO BILLBOARD -->
+  <section class="hero" id="hero">
+    <div class="hero-slides" id="heroSlides">
+      <div class="hero-slide active" style="background-image:url('https://picsum.photos/seed/hunzavalley/1400/700')">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-tag"><img src="https://flagcdn.com/pk.svg" width="20" alt="PK" /> Explore Northern Pakistan</div>
+          <h1 class="hero-title">Mountains Beyond<br /><span>Imagination</span></h1>
+          <p class="hero-sub">Hunza &bull; Skardu &bull; Fairy Meadows &bull; Naran</p>
+          <div class="hero-btns">
+            <a href="#destinations" class="btn-primary">Explore Destinations</a>
+            <a href="#packages" class="btn-outline">Plan Your Tour</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image:url('https://picsum.photos/seed/lahorefort/1400/700')">
+        <div class="hero-overlay overlay-warm"></div>
+        <div class="hero-content">
+          <div class="hero-tag"><i class="fas fa-landmark"></i> Cultural Heritage</div>
+          <h1 class="hero-title">Where History<br /><span>Lives</span></h1>
+          <p class="hero-sub">Lahore Fort &bull; Badshahi Mosque &bull; Mohenjo-Daro &bull; Taxila</p>
+          <div class="hero-btns">
+            <a href="#destinations" class="btn-primary">View Historical Sites</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image:url('https://picsum.photos/seed/desertsafari/1400/700')">
+        <div class="hero-overlay overlay-green"></div>
+        <div class="hero-content">
+          <div class="hero-tag"><i class="fas fa-hiking"></i> Adventure Awaits</div>
+          <h1 class="hero-title">Adventure<br /><span>Starts Here</span></h1>
+          <p class="hero-sub">Jeep Safari &bull; Desert Camping &bull; River Rafting &bull; Hiking</p>
+          <div class="hero-btns">
+            <a href="#packages" class="btn-primary">View Adventure Tours</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="hero-arrow prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+    <button class="hero-arrow next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+    <div class="hero-dots">
+      <span class="dot active" onclick="goToSlide(0)"></span>
+      <span class="dot" onclick="goToSlide(1)"></span>
+      <span class="dot" onclick="goToSlide(2)"></span>
+    </div>
+    <div class="hero-progress"><div class="hero-progress-bar" id="progressBar"></div></div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Destinations</span></div>
+      <div class="stat"><span class="stat-num">10K+</span><span class="stat-label">Happy Travelers</span></div>
+      <div class="stat"><span class="stat-num">4.9&#9733;</span><span class="stat-label">Avg Rating</span></div>
+      <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Tour Packages</span></div>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section class="section destinations-section" id="destinations">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Explore Pakistan</div>
+        <h2 class="section-title">Popular <span>Destinations</span></h2>
+        <p class="section-sub">From snow-capped peaks to ancient civilizations &mdash; Pakistan has it all.</p>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="north">Northern</button>
+        <button class="filter-btn" data-filter="central">Central</button>
+        <button class="filter-btn" data-filter="south">Southern</button>
+        <button class="filter-btn" data-filter="adventure">Adventure</button>
+        <button class="filter-btn" data-filter="cultural">Cultural</button>
+      </div>
+      <div class="destinations-grid" id="destinationsGrid"></div>
+    </div>
+  </section>
+
+  <!-- DESTINATION MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="destinationModal">
+      <button class="modal-close" onclick="closeModalBtn()"><i class="fas fa-times"></i></button>
+      <div class="modal-gallery" id="modalGallery"></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ROUTES -->
+  <section class="section routes-section" id="routes">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Getting Around</div>
+        <h2 class="section-title">Travel <span>Route Guide</span></h2>
+        <p class="section-sub">Plan your journey with real distance, time, and safety info.</p>
+      </div>
+      <div class="route-selector">
+        <div class="route-selector-box">
+          <label>From</label>
+          <select id="routeFrom">
+            <option value="">Select City</option>
+            <option>Islamabad</option>
+            <option>Lahore</option>
+            <option>Karachi</option>
+            <option>Peshawar</option>
+            <option>Quetta</option>
+          </select>
+        </div>
+        <div class="route-swap"><i class="fas fa-exchange-alt"></i></div>
+        <div class="route-selector-box">
+          <label>To</label>
+          <select id="routeTo">
+            <option value="">Select Destination</option>
+            <option>Hunza</option>
+            <option>Skardu</option>
+            <option>Swat</option>
+            <option>Gwadar</option>
+            <option>Multan</option>
+            <option>Naran</option>
+            <option>Murree</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="findRoute()"><i class="fas fa-route"></i> Find Route</button>
+      </div>
+      <div class="route-result" id="routeResult"></div>
+      <div class="routes-grid" id="routesGrid"></div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="section packages-section" id="packages">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Ready To Go</div>
+        <h2 class="section-title">Tour <span>Packages</span></h2>
+        <p class="section-sub">Handcrafted experiences for every type of traveler.</p>
+      </div>
+      <div class="packages-grid" id="packagesGrid"></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section reviews-section" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Testimonials</div>
+        <h2 class="section-title">What Travelers <span>Say</span></h2>
+      </div>
+      <!-- SLIDER: viewport clips, track slides -->
+      <div class="reviews-wrapper">
+        <button class="rev-arrow" id="revPrev"><i class="fas fa-chevron-left"></i></button>
+        <div class="reviews-viewport">
+          <div class="reviews-track" id="reviewsTrack"></div>
+        </div>
+        <button class="rev-arrow" id="revNext"><i class="fas fa-chevron-right"></i></button>
+      </div>
+      <div class="review-dots" id="reviewDots"></div>
+    </div>
+  </section>
+
+  <!-- SAFETY -->
+  <section class="section safety-section" id="safety">
+    <div class="container">
+      <div class="section-header light">
+        <div class="section-tag">Travel Smart</div>
+        <h2 class="section-title">Safety &amp; <span>Travel Advisory</span></h2>
+        <p class="section-sub">Know before you go. Stay safe, stay smart.</p>
+      </div>
+      <div class="safety-grid">
+        <div class="safety-card">
+          <div class="safety-icon"><i class="fas fa-phone-alt"></i></div>
+          <h3>Emergency Numbers</h3>
+          <ul>
+            <li><strong>Police:</strong> 15</li>
+            <li><strong>Rescue:</strong> 1122</li>
+            <li><strong>Ambulance:</strong> 115</li>
+            <li><strong>Fire Brigade:</strong> 16</li>
+            <li><strong>Tourist Police:</strong> 0800-12345</li>
+          </ul>
+        </div>
+        <div class="safety-card">
+          <div class="safety-icon"><i class="fas fa-id-card"></i></div>
+          <h3>Required Documents</h3>
+          <ul>
+            <li>Valid CNIC / Passport</li>
+            <li>NOC for restricted areas</li>
+            <li>Vehicle registration</li>
+            <li>Travel insurance (recommended)</li>
+            <li>Hotel booking confirmation</li>
+          </ul>
+        </div>
+        <div class="safety-card">
+          <div class="safety-icon"><i class="fas fa-cloud-sun"></i></div>
+          <h3>Weather Advisory</h3>
+          <ul>
+            <li>Best season: May&ndash;September</li>
+            <li>Avoid monsoon in mountains</li>
+            <li>Roads close Nov&ndash;Mar (Skardu)</li>
+            <li>Carry layers for altitudes</li>
+            <li>Check NDMA updates daily</li>
+          </ul>
+        </div>
+        <div class="safety-card">
+          <div class="safety-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Safety Tips</h3>
+          <ul>
+            <li>Share itinerary with family</li>
+            <li>Carry offline maps (Maps.me)</li>
+            <li>Hire registered local guides</li>
+            <li>Keep tank full in remote areas</li>
+            <li>Respect local customs &amp; dress</li>
+          </ul>
+        </div>
+      </div>
+      <div class="checklist-section">
+        <h3>Travel Checklist <span>(click to expand)</span></h3>
+        <div class="accordion">
+          <div class="acc-item">
+            <button class="acc-header" onclick="toggleAcc(this)"><i class="fas fa-suitcase"></i> Packing Essentials <i class="fas fa-chevron-down acc-icon"></i></button>
+            <div class="acc-body"><p>Warm jacket, waterproof boots, first aid kit, sunscreen SPF50+, power bank, torch, reusable water bottle, snacks, cash (ATMs limited in north), rain poncho.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-header" onclick="toggleAcc(this)"><i class="fas fa-car"></i> Vehicle Checklist <i class="fas fa-chevron-down acc-icon"></i></button>
+            <div class="acc-body"><p>4WD recommended for northern areas. Check tire pressure, spare tyre, jack, engine oil, coolant. Carry extra fuel cans. Download offline maps. First aid kit mandatory.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-header" onclick="toggleAcc(this)"><i class="fas fa-heartbeat"></i> Health Precautions <i class="fas fa-chevron-down acc-icon"></i></button>
+            <div class="acc-body"><p>Altitude sickness pills (Diamox) for Skardu/Hunza. Stay hydrated. Avoid raw foods. Carry personal medications. Northern areas have limited hospital facilities.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-header" onclick="toggleAcc(this)"><i class="fas fa-wifi"></i> Connectivity Tips <i class="fas fa-chevron-down acc-icon"></i></button>
+            <div class="acc-body"><p>Jazz/Zong SIM recommended for remote areas. WhatsApp calling works on most routes. Download offline maps. Satellite phone optional for trekking. Internet absent in some valleys.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-box">
+        <div class="nl-left">
+          <h2>Get Pakistan Travel Updates</h2>
+          <p>Deals, weather alerts, new packages &mdash; straight to your inbox.</p>
+        </div>
+        <div class="nl-right">
+          <input type="email" placeholder="Enter your email address" id="nlEmail" />
+          <button class="btn-primary" onclick="subscribeNewsletter()">Subscribe <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <div class="footer-logo"><i class="fas fa-compass"></i> PAK TOUR GUIDE</div>
+          <p>Pakistan's most trusted travel platform. Discover the beauty, culture, and adventure of the world's most underrated destination.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Destinations</h4>
+          <ul>
+            <li><a href="#destinations">Hunza Valley</a></li>
+            <li><a href="#destinations">Skardu</a></li>
+            <li><a href="#destinations">Fairy Meadows</a></li>
+            <li><a href="#destinations">Swat Valley</a></li>
+            <li><a href="#destinations">Lahore</a></li>
+            <li><a href="#destinations">Gwadar</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#packages">Tour Packages</a></li>
+            <li><a href="#routes">Travel Routes</a></li>
+            <li><a href="#safety">Safety Guide</a></li>
+            <li><a href="#reviews">Testimonials</a></li>
+            <li><a href="#contact">Privacy Policy</a></li>
+            <li><a href="#contact">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul class="contact-list">
+            <li><i class="fas fa-map-marker-alt"></i> Blue Area, Islamabad, Pakistan</li>
+            <li><i class="fas fa-phone"></i> +92-51-1234567</li>
+            <li><i class="fas fa-envelope"></i> <a href="mailto:info@paktourguide.pk">info@paktourguide.pk</a></li>
+            <li><i class="fas fa-clock"></i> Mon&ndash;Sat: 9AM&ndash;7PM PKT</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 PAK TOUR GUIDE. All Rights Reserved. Made with &hearts; for Pakistan.</p>
+        <div class="payment-icons"><i class="fas fa-credit-card"></i> JazzCash &bull; EasyPaisa &bull; Bank Transfer &bull; PayFast</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-bag"></i> Your Tours</h3>
+      <button onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal">PKR 0</span>
+      </div>
+      <button class="btn-primary full-width" onclick="proceedBooking()">Proceed to Booking</button>
+        </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
